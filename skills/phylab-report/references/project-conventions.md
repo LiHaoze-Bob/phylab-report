@@ -18,7 +18,7 @@
 
 章节与评分以当前教师要求为准。一种评分起点是：预习10分、原始数据20分、结果与分析60分、思考题10分；结果与分析又含数据处理30分、误差分析20分、实验探讨10分。它不是所有课程的固定结构。
 
-正式报告原始记录单独分页通常便于核对；其他章节根据实际渲染决定分页，不为没有数据的项目插入编辑说明。
+正式报告可将原始记录另起一页，上方放清晰的签字照片，下方排对应的读数表，便于逐项核对。记录较多时让表格续页并重复表头。数据处理页把关键代入式、拟合图和结果解释放在一起。误差分析与实验探讨可以同页，较长的思考题可另起一页。篇幅较短时相邻内容可接排，以读数、图中文字和公式清楚为准。
 
 使用项目现有模板。没有模板时，可复制技能附件中的 [预习报告模板](../assets/templates/prelab.typ) 或 [正式报告模板](../assets/templates/report.typ)，两者均为单文件，个人字段为占位文字、日期留空；按当前课程要求填写封面与栏目。若模板函数为 `phylab`，核对 `name`、`instructor`、`class`、`desk-id`、`author`、`author-id`、`date`、`week`、`am-pm`。字段值按主技能“封面信息”的规则询问或沿用，正式报告与对应预习报告保持一致；技能与模板不预置个人信息。
 
@@ -26,25 +26,34 @@
 
 ## Typst 排版起点
 
-先检查字体是否可用，再从以下局部样式调整。中文字体可选 Noto Serif CJK SC、思源宋体、宋体或 Songti SC；不要将某台电脑的字体路径当作运行条件。
+以下是 A4 正式报告正文的排版起点。在目标报告的封面模板调用之后设置，沿用课程指定的封面和页码。中文字体选本机可用的宋体类字体，课程如有指定字号或页边距，优先采用指定值。
 
 ```typst
-#set text(size: 12pt)
+#set page(margin: (x: 2.35cm, top: 2.45cm, bottom: 2.5cm))
+#set text(size: 12.5pt)
 #set par(justify: true,
   first-line-indent: (amount: 2em, all: true),
-  leading: 0.7em, spacing: 0.7em)
+  leading: 0.86em, spacing: 0.94em)
 #show heading: set par(first-line-indent: 0pt)
+#show heading.where(level: 1): set block(above: 1.65em, below: 1.05em)
+#show heading.where(level: 2): set block(above: 1.45em, below: 0.8em)
+#show math.equation.where(block: true): set block(above: 0.85em, below: 0.85em)
 #show list: set par(first-line-indent: 0pt)
 #set list(indent: 1em, body-indent: 0.55em,
   tight: false, spacing: 0.6em)
-#show table: set par(first-line-indent: 0pt, leading: 0.45em)
+#show table: set par(first-line-indent: 0pt, leading: 0.60em)
 #set table(stroke: 0.5pt,
-  inset: (x: 7pt, y: 5.5pt), align: center + horizon)
+  inset: (x: 5pt, y: 5.8pt), align: center + horizon)
 #show figure: set par(first-line-indent: 0pt)
-#show figure.caption: set text(size: 10pt)
+#show figure: set block(above: 1.15em, below: 1.15em)
+#set figure(gap: 0.7em)
+#show figure.caption: set text(size: 10.5pt)
+#show figure.where(kind: table): set figure.caption(position: top)
 ```
 
 源码相邻条目之间留空行。使用宽度 `100%` 的块承载居中公式或表题，避免按内容宽度收缩造成偏左。短表可用 `breakable: false`，长表或整个章节允许合理分页。
+
+较长的代入式单独居中一行。带不确定度的短结果宜与单位一起换行，可用 `#box(stroke: none, inset: 0pt)[…]` 包住整组。拟合图可从正文宽度的 90%–95% 起调，为坐标和残差留出空间。思考题可将 `leading` 放宽到 `1.02em`、`spacing` 放宽到 `1.18em`，每题题干与首段回答同页。
 
 照片只去掉无关背景，不裁掉测量曲线和必要标识。用排版视窗时检查继承的边线、内边距及图片尺寸约束，防止模板封面样式影响照片。软件图优先 SVG，附 PNG 便于检查；Matplotlib 字体须实际可用，SVG 可设 `svg.fonttype: path` 嵌入字形。
 

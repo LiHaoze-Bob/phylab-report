@@ -126,6 +126,25 @@ show heading.where(level: 3): set block(
   am-pm: "",
 )
 
+// 正文样式在封面之后生效，可按课程要求调整。
+#set page(margin: (x: 2.35cm, top: 2.45cm, bottom: 2.5cm))
+#set text(size: 12.5pt, lang: "zh")
+#set par(justify: true, first-line-indent: (amount: 2em, all: true),
+  leading: 0.86em, spacing: 0.94em)
+#set box(stroke: none, inset: 0pt)
+#show heading: set par(first-line-indent: 0pt)
+#show heading.where(level: 1): set block(above: 1.65em, below: 1.05em)
+#show heading.where(level: 2): set block(above: 1.45em, below: 0.8em)
+#show math.equation.where(block: true): set block(above: 0.85em, below: 0.85em)
+#show list: set par(first-line-indent: 0pt)
+#show table: set par(first-line-indent: 0pt, leading: 0.60em)
+#set table(stroke: 0.5pt, inset: (x: 5pt, y: 5.8pt), align: center + horizon)
+#show figure: set par(first-line-indent: 0pt)
+#show figure: set block(above: 1.15em, below: 1.15em)
+#set figure(gap: 0.7em)
+#show figure.caption: set text(size: 10.5pt)
+#show figure.where(kind: table): set figure.caption(position: top)
+
 = 预习报告（10分）
 （注：将已经写好的“物理实验预习报告”内容拷贝过来）
 == 实验综述（5分）
@@ -136,8 +155,12 @@ show heading.where(level: 3): set block(
 == 实验难点（2分）
 （简述本实验的实现难点，不超过100字。）
 
+#pagebreak(weak: true)
 = 原始数据（20分）
 （将有老师签名的“自备数据记录草稿纸”的扫描或手机拍摄图粘贴在下方，完整保留姓名，学号，教师签字和日期。）
+// 可在照片下方排对应读数表，方便核对。
+
+#pagebreak(weak: true)
 = 结果与分析（60分）
 
 == 数据处理与结果（30分）
@@ -148,6 +171,8 @@ show heading.where(level: 3): set block(
 == 实验探讨（10分）
 （对实验内容、现象和过程的小结，不超过100字。）
 
-
+// 题目较长时，可在此处加入 #pagebreak(weak: true)。
+#set par(leading: 1.02em, spacing: 1.18em)
+#show heading.where(level: 2): set block(above: 2.1em, below: 0.95em)
 = 思考题（10分）
 （解答教材或讲义或老师布置的思考题，请先写题干，再作答。）
