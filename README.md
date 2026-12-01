@@ -6,6 +6,19 @@
 
 ## 安装
 
+### 让 Agent 安装
+
+在实验项目中打开 Agent，复制下面整段发送给它。
+
+```text
+请把 phylab-report 安装到当前实验项目。在 Codex 中执行下面的命令。
+npx skills add LiHaoze-Bob/phylab-report --skill phylab-report --agent codex -y
+如果你是其他 Agent，请将 codex 换成对应的标识（如 claude-code）再执行。
+安装后运行 npx skills list，确认列表中有 phylab-report，并告诉我它的安装路径。
+```
+
+### 在终端安装
+
 需要安装 Node.js 和 npm，以便使用 `npx`。在实验项目目录打开终端，运行：
 
 ```bash
@@ -30,6 +43,16 @@ npx skills add LiHaoze-Bob/phylab-report --list
 npx skills list
 npx skills update
 ```
+
+## 报告效果
+
+下面两页沿用《光电效应测定普朗克常数》的报告版式。左页从五组截止电压读数算出拟合斜率，右页用同一组结果估算普朗克常数、表观逸出功和红限频率的不确定度。点击图片可查看大图。
+
+| 截止电压、线性拟合与残差 | 不确定度、结果与实验探讨 |
+| --- | --- |
+| [![五种波长的模拟管压读数、截止电压拟合直线及残差图](docs/images/photoelectric-fit.png)](docs/images/photoelectric-fit.png) | [![从误差传播公式到三项物理量的结果汇总表](docs/images/photoelectric-uncertainty.png)](docs/images/photoelectric-uncertainty.png) |
+
+两页均使用独立生成的模拟读数，图表和结论已重新计算。展示页省去了个人信息、原始记录照片和签名。
 
 ## 使用
 
